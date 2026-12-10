@@ -1,1 +1,12 @@
-{"name":"drawing-relay","version":"1.0.0","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"engines":{"node":">=20"}}
+{
+  "name": "drawing-relay",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js && node test-update.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
