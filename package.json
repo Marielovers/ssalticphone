@@ -1,10 +1,10 @@
 {
   "name": "drawing-relay",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node test.js && node test-update.js"
+    "test": "node test.js && node test-update.js && node test-countdown.js"
   },
   "engines": {
     "node": ">=20"
