@@ -15,7 +15,8 @@ function downloadName(ext,kind='drawing'){
  return `${kind}_${stamp}_${room}_${++downloadSequence}_${nonce}.${ext}`;
 }
 function setDownload(link,ext,kind='drawing'){link.download=downloadName(ext,kind);link.addEventListener('click',()=>{link.download=downloadName(ext,kind)});}
-const error=e=>{$('#error').textContent=e?.message||String(e||'');};
+let errorTimer=null;
+const error=e=>{clearTimeout(errorTimer);errorTimer=null;const target=$('#error');target.textContent=e?.message||String(e||'');if(target.textContent)errorTimer=setTimeout(()=>{target.textContent='';errorTimer=null;},5000);};
 async function request(url,data){let r=await fetch(url,{method:'POST',signal:AbortSignal.timeout(url==='/poll'||data.action==='draft'?12000:45000),headers:{'Content-Type':'application/json'},body:JSON.stringify({room,...data})}),v=await r.json();if(!r.ok)throw Object.assign(Error(v.error||'요청 실패'),{status:r.status});return v;}
 const act=(action,extra={})=>request('/action',{token,action,gameId:state?.gameId,...extra});
 const safe=(action,extra)=>act(action,extra).catch(error);
